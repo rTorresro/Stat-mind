@@ -12,6 +12,7 @@ FastAPI-based MVP prediction system for basketball players using weighted statis
   - Turnovers (penalized)
 - **Z-Score Normalization**: Statistical normalization for fair comparison across players
 - **Leaderboard Generation**: Get ranked lists of top players
+- **Modern Frontend**: Beautiful React + TypeScript web interface with drag-and-drop upload and interactive controls
 
 ## API Endpoints
 
@@ -19,7 +20,20 @@ FastAPI-based MVP prediction system for basketball players using weighted statis
 - `POST /ingest` - Upload CSV file with player statistics
 - `POST /predict` - Get MVP predictions with customizable weights
 
+## Project Structure
+
+```
+statmind/
+├── backend/          # FastAPI backend
+│   ├── app/         # Main application code
+│   └── routes/      # API routes
+├── frontend/        # React frontend
+└── data/           # Sample data files
+```
+
 ## Setup
+
+### Backend
 
 1. Create a virtual environment:
 ```bash
@@ -36,6 +50,35 @@ pip install fastapi uvicorn python-multipart
 ```bash
 uvicorn backend.app.main:app --reload
 ```
+
+The API will be available at `http://localhost:8000`
+
+### Frontend
+
+1. Navigate to the frontend directory:
+```bash
+cd frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm run dev
+```
+
+The frontend will be available at `http://localhost:5173` (or the port Vite assigns)
+
+### Quick Start
+
+1. Start the backend server (see Backend setup above)
+2. Start the frontend (see Frontend setup above)
+3. Open the frontend in your browser
+4. Upload a CSV file with player statistics
+5. Configure weights and click "Predict MVP Rankings"
 
 ## Usage
 
